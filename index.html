@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$CATSTRONAUT ($MEOWX) — First Feline in Deep Solana Orbit on Pump.fun</title>
+    <!-- Google Fonts: Orbitron, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Cosmic Lo-Fi Vaporwave & Retro-Futuristic Space Palette */
+        :root {
+            --bg-cosmos: #0B0719;
+            --bg-nebula: #140D2E;
+            --glass-bg: rgba(24, 17, 52, 0.62);
+            --glass-bg-strong: rgba(18, 12, 42, 0.85);
+            --glass-border: rgba(56, 189, 248, 0.28);
+            --glass-border-pink: rgba(251, 113, 133, 0.35);
+            --cyan-glow: #38BDF8;
+            --coral-pink: #FB7185;
+            --stardust-gold: #FACC15;
+            --lavender-mist: #C4B5FD;
+            --text-pure: #F8FAFC;
+            --text-muted: #94A3B8;
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-cosmos);
+            color: var(--text-pure);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        ::selection {
+            background: var(--coral-pink);
+            color: var(--bg-cosmos);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Ambient Starfield & Nebula Canvas */
+        #cosmos-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Ambient Aurora Glow Orbs */
+        .aurora-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.32;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .orb-cyan {
+            width: 440px;
+            height: 440px;
+            background: var(--cyan-glow);
+            top: -120px;
+            left: -100px;
+        }
+
+        .orb-pink {
+            width: 480px;
+            height: 480px;
+            background: var(--coral-pink);
+            bottom: 10%;
+            right: -140px;
+        }
+
+        .orb-gold {
+            width: 360px;
+            height: 360px;
+            background: #8B5CF6;
+            top: 42%;
+            left: 25%;
+        }
+
+        /* Layout Containers */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .section {
+            padding: 5.5rem 0;
+            position: relative;
+        }
+
+        /* Frosted Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.35rem;
+            padding: 1.85rem;
+            box-shadow: 0 18px 40px rgba(4, 2, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: 0 24px 48px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* Holographic Buttons */
+        .astro-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.05em;
+            padding: 0.9rem 1.65rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            user-select: none;
+        }
+
+        .astro-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .astro-btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-cosmic-primary {
+            background: linear-gradient(135deg, var(--coral-pink) 0%, #A855F7 50%, var(--cyan-glow) 100%);
+            color: var(--bg-cosmos);
+            box-shadow: 0 0 26px rgba(251, 113, 133, 0.45);
+        }
+
+        .btn-cosmic-cyan {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--cyan-glow);
+            color: var(--cyan-glow);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-cosmic-glass {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-pure);
+        }
+
+        /* Floating Glassmorphic Navbar */
+        .navbar-wrap {
+            position: sticky;
+            top: 0.85rem;
+            z-index: 60;
+            padding: 0 1.25rem;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 0.65rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-gradient-text {
+            background: linear-gradient(90deg, var(--cyan-glow), var(--coral-pink), var(--stardust-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--lavender-mist);
+        }
+
+        .nav-links a {
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan-glow);
+        }
+
+        @media (min-width: 920px) {
+            .nav-links {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: none !important;
+            }
+        }
+
+        .mobile-toggle {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--cyan-glow);
+            color: var(--cyan-glow);
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-drawer {
+            display: none;
+            flex-direction: column;
+            gap: 0.85rem;
+            max-width: 1200px;
+            margin: 0.65rem auto 0;
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        /* Hero Section with Retro Synthwave Horizon Grid */
+        .hero {
+            padding: 4rem 0 5.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .synth-horizon {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 240px;
+            background:
+                linear-gradient(to bottom, transparent 0%, rgba(11, 7, 25, 0.92) 100%),
+                repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.16) 0px, rgba(56, 189, 248, 0.16) 1px, transparent 1px, transparent 60px),
+                repeating-linear-gradient(0deg, rgba(251, 113, 133, 0.18) 0px, rgba(251, 113, 133, 0.18) 1px, transparent 1px, transparent 36px);
+            transform: perspective(420px) rotateX(55deg);
+            transform-origin: bottom center;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 980px) {
+            .hero-grid {
+                grid-template-columns: 1.15fr 0.95fr;
+            }
+        }
+
+        .telemetry-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            padding: 0.45rem 1.05rem;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--cyan-glow);
+            margin-bottom: 1.35rem;
+        }
+
+        .pulse-beacon {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--stardust-gold);
+            box-shadow: 0 0 12px var(--stardust-gold);
+            animation: beaconPulse 1.4s infinite alternate;
+        }
+
+        @keyframes beaconPulse {
+            0% { transform: scale(0.85); opacity: 0.7; }
+            100% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(2.55rem, 5.5vw, 4.45rem);
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title .holo-span {
+            background: linear-gradient(95deg, var(--cyan-glow) 0%, var(--coral-pink) 55%, var(--stardust-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.12rem;
+            color: var(--lavender-mist);
+            max-width: 580px;
+            margin-bottom: 1.85rem;
+        }
+
+        /* Contract Address Glass Pill */
+        .ca-box {
+            max-width: 575px;
+            margin-bottom: 1.85rem;
+        }
+
+        .ca-label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.45rem;
+        }
+
+        .ca-pill {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            background: rgba(12, 8, 28, 0.85);
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            border-radius: 999px;
+            padding: 0.45rem 0.45rem 0.45rem 1.2rem;
+            box-shadow: 0 0 24px rgba(251, 113, 133, 0.16);
+        }
+
+        .ca-text {
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            color: var(--text-pure);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            user-select: all;
+        }
+
+        .copy-pill-btn {
+            background: linear-gradient(135deg, var(--cyan-glow), #818CF8);
+            color: var(--bg-cosmos);
+            border: none;
+            border-radius: 999px;
+            padding: 0.6rem 1.15rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .copy-pill-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            align-items: center;
+        }
+
+        .social-orb {
+            width: 3.1rem;
+            height: 3.1rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--glass-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: var(--text-pure);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .social-orb:hover {
+            transform: translateY(-3px);
+            border-color: var(--coral-pink);
+            background: rgba(251, 113, 133, 0.2);
+        }
+
+        /* Zero-Gravity Catstronaut SVG Showcase */
+        .mascot-orbit-stage {
+            position: relative;
+            background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.22) 0%, rgba(251, 113, 133, 0.12) 48%, rgba(14, 10, 34, 0.75) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 2rem;
+            padding: 1.25rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 35px rgba(56, 189, 248, 0.15);
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .mascot-orbit-stage:hover {
+            transform: scale(1.015);
+            border-color: var(--coral-pink);
+        }
+
+        .orbit-chip-top {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(11, 7, 25, 0.82);
+            border: 1px solid var(--stardust-gold);
+            color: var(--stardust-gold);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+        }
+
+        .orbit-chip-bottom {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(11, 7, 25, 0.82);
+            border: 1px solid var(--coral-pink);
+            color: var(--coral-pink);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+        }
+
+        @keyframes zeroGFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-14px) rotate(2deg); }
+        }
+
+        @keyframes fishOrbit {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            50% { transform: translate(6px, -10px) rotate(12deg); }
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% { transform: scaleY(1); opacity: 0.9; }
+            50% { transform: scaleY(1.22); opacity: 1; }
+        }
+
+        .svg-cat-float {
+            animation: zeroGFloat 4.2s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        .svg-fish-float {
+            animation: fishOrbit 3.1s ease-in-out infinite;
+        }
+
+        .svg-thruster {
+            animation: flameFlicker 0.35s ease-in-out infinite;
+            transform-origin: center top;
+        }
+
+        /* Holographic Orbital Ticker */
+        .orbital-ticker {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(251, 113, 133, 0.18), rgba(250, 204, 21, 0.14));
+            border-top: 1px solid rgba(56, 189, 248, 0.35);
+            border-bottom: 1px solid rgba(251, 113, 133, 0.35);
+            padding: 0.95rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            backdrop-filter: blur(10px);
+        }
+
+        .ticker-track {
+            display: inline-flex;
+            gap: 2.5rem;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            color: var(--text-pure);
+            animation: marqueeScroll 26s linear infinite;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cyan-glow);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2rem, 4.2vw, 3.15rem);
+            line-height: 1.12;
+        }
+
+        /* Grids */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Lore Card Icon Pill */
+        .lore-icon {
+            width: 3.4rem;
+            height: 3.4rem;
+            border-radius: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.15rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* Orbital Altitude / Bonding Curve Trajectory */
+        .trajectory-panel {
+            background: var(--glass-bg-strong);
+            border: 1px solid rgba(251, 113, 133, 0.42);
+            border-radius: 1.5rem;
+            padding: 2.1rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .trajectory-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .altitude-track {
+            position: relative;
+            width: 100%;
+            height: 1.75rem;
+            background: rgba(11, 7, 25, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 999px;
+            padding: 3px;
+            overflow: visible;
+        }
+
+        .altitude-fill {
+            height: 100%;
+            width: 78.4%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cyan-glow), #A855F7, var(--coral-pink), var(--stardust-gold));
+            box-shadow: 0 0 20px rgba(251, 113, 133, 0.6);
+            position: relative;
+        }
+
+        .rocket-marker {
+            position: absolute;
+            right: -14px;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            font-size: 1.55rem;
+            filter: drop-shadow(0 0 8px var(--stardust-gold));
+        }
+
+        .altitude-milestones {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--lavender-mist);
+            margin-top: 0.85rem;
+        }
+
+        /* Tokenomics Metric Cards */
+        .metric-card {
+            text-align: center;
+            padding: 1.75rem 1.25rem;
+        }
+
+        .metric-value {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin: 0.4rem 0;
+        }
+
+        /* Boarding Pass Step Number */
+        .pass-step {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--bg-cosmos);
+            background: var(--cyan-glow);
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        /* Interactive HTML5 Canvas Space Arcade */
+        .arcade-shell {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--glass-bg-strong);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            border-radius: 1.65rem;
+            padding: 1.75rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(56, 189, 248, 0.15);
+        }
+
+        .arcade-hud {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
+        }
+
+        @media (max-width: 600px) {
+            .arcade-hud {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .hud-box {
+            background: rgba(11, 7, 25, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0.95rem;
+            padding: 0.65rem 0.85rem;
+            text-align: center;
+        }
+
+        .hud-title {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .hud-number {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-top: 0.15rem;
+        }
+
+        .canvas-viewport {
+            position: relative;
+            width: 100%;
+            height: 370px;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            background: #070412;
+            touch-action: none;
+        }
+
+        #space-game-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .arcade-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 7, 25, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            z-index: 10;
+        }
+
+        .arcade-controls-hint {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--lavender-mist);
+        }
+
+        /* Toast Notification */
+        .cosmic-toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 90;
+            background: rgba(18, 12, 42, 0.95);
+            border: 1px solid var(--cyan-glow);
+            box-shadow: 0 12px 32px rgba(56, 189, 248, 0.35);
+            border-radius: 1rem;
+            padding: 0.95rem 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            transform: translateY(150%);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.25s ease;
+        }
+
+        .cosmic-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Star Burst Overlay */
+        #starburst-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 95;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(7, 4, 18, 0.9);
+            padding: 3.5rem 0 2.5rem;
+        }
+
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .disclaimer-text {
+            margin-top: 1.75rem;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Starfield Canvas & Aurora Orbs -->
+    <canvas id="cosmos-canvas"></canvas>
+    <div class="aurora-orb orb-cyan"></div>
+    <div class="aurora-orb orb-pink"></div>
+    <div class="aurora-orb orb-gold"></div>
+
+    <!-- Star-Shaped Particle Burst Layer -->
+    <canvas id="starburst-canvas"></canvas>
+
+    <!-- Copy Toast -->
+    <div id="copy-toast" class="cosmic-toast" role="status" aria-live="polite">
+        <span style="font-size: 1.75rem;">🐱🚀</span>
+        <div>
+            <div style="font-family: var(--font-display); font-size: 0.9rem; color: var(--cyan-glow);">
+                $MEOWX CA COPIED TO CLIPBOARD!
+            </div>
+            <div style="font-size: 0.8rem; color: var(--lavender-mist);">
+                Ready for liftoff on Pump.fun!
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. GLASSMORPHIC FLOATING NAVBAR -->
+    <div class="navbar-wrap">
+        <header class="navbar">
+            <a href="#" class="brand-logo">
+                <!-- Custom SVG Space Cat Helmet Logo -->
+                <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="34" r="24" fill="#1E1B4B" stroke="#38BDF8" stroke-width="3"/>
+                    <polygon points="16,18 14,5 26,13" fill="#FB7185" stroke="#38BDF8" stroke-width="2"/>
+                    <polygon points="48,18 50,5 38,13" fill="#FB7185" stroke="#38BDF8" stroke-width="2"/>
+                    <circle cx="32" cy="35" r="15" fill="#F8FAFC"/>
+                    <rect x="20" y="29" width="24" height="9" rx="4.5" fill="#0B0719" stroke="#38BDF8" stroke-width="2"/>
+                    <circle cx="26" cy="33.5" r="2" fill="#FACC15"/>
+                    <circle cx="38" cy="33.5" r="2" fill="#FACC15"/>
+                    <path d="M29 41 L32 43 L35 41" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-gradient-text">$MEOWX</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#lore">Mission Lore</a>
+                <a href="#tokenomics">Tokenomics</a>
+                <a href="#boarding">Boarding Pass</a>
+                <a href="#flight-plan">Flight Plan</a>
+                <a href="#arcade">Space Arcade</a>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 0.65rem;">
+                <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" onclick="triggerStarBurst()" class="astro-btn btn-cosmic-primary" style="padding: 0.62rem 1.2rem; font-size: 0.78rem;">
+                    <span>🚀</span> LAUNCH ON PUMP.FUN
+                </a>
+                <button id="mobile-toggle" class="mobile-toggle" aria-label="Open Navigation">☰</button>
+            </div>
+        </header>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <a href="#lore">🌌 Mission Lore</a>
+            <a href="#tokenomics">🛸 Tokenomics & Orbit</a>
+            <a href="#boarding">🎫 4-Step Boarding Pass</a>
+            <a href="#flight-plan">🪐 Flight Plan</a>
+            <a href="#arcade">🕹️ Asteroid Dodge Arcade</a>
+        </div>
+    </div>
+
+    <!-- 2. HERO SECTION & INTERACTIVE CA PILL -->
+    <section class="hero">
+        <div class="synth-horizon"></div>
+        <div class="container hero-grid">
+            <!-- Left Column -->
+            <div>
+                <div class="telemetry-badge">
+                    <span class="pulse-beacon"></span>
+                    <span>MISSION STATUS: ORBITING BONDING CURVE</span>
+                </div>
+
+                <h1 class="hero-title">
+                    FIRST FELINE IN <span class="holo-span">DEEP SOLANA ORBIT</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Earth’s charts were full of rugs and jeets—so <strong style="color: var(--cyan-glow);">$CATSTRONAUT ($MEOWX)</strong> hijacked a Solana starship fueled by cosmic catnip. 100% Fair Launch on Pump.fun with zero tax and infinite zero-gravity upside.
+                </p>
+
+                <!-- Interactive CA Pill -->
+                <div class="ca-box">
+                    <span class="ca-label">Solana Orbital Contract Address (CA):</span>
+                    <div class="ca-pill">
+                        <code id="meowx-ca" class="ca-text">MEOWX99SpaceCatSolanaOrbit88888888888888pump</code>
+                        <button onclick="copyMeowxCA()" class="copy-pill-btn">COPY CA</button>
+                    </div>
+                </div>
+
+                <!-- Hero Buttons & Social Orbs -->
+                <div class="hero-actions">
+                    <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" onclick="triggerStarBurst()" class="astro-btn btn-cosmic-primary">
+                        <span>💊</span> APE ON PUMP.FUN
+                    </a>
+                    <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" class="astro-btn btn-cosmic-cyan">
+                        <span>📡</span> DEXSCREENER
+                    </a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X Twitter" class="social-orb">𝕏</a>
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="social-orb">✈️</a>
+                </div>
+            </div>
+
+            <!-- Right Column: Animated Zero-Gravity Catstronaut SVG -->
+            <div>
+                <div class="mascot-orbit-stage" id="catstronaut-card" title="Click $MEOWX to launch cosmic stars!">
+                    <div class="orbit-chip-top">ZERO-G CATNIP FUEL 🐟</div>
+                    <div class="orbit-chip-bottom">100% FAIR LAUNCH • LP INCINERATED</div>
+
+                    <svg viewBox="0 0 440 400" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                        <defs>
+                            <radialGradient id="helmetGlow" cx="50%" cy="45%" r="50%">
+                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+                                <stop offset="75%" stop-color="#A855F7" stop-opacity="0.24"/>
+                                <stop offset="100%" stop-color="#FB7185" stop-opacity="0.45"/>
+                            </radialGradient>
+                            <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#F8FAFC"/>
+                                <stop offset="100%" stop-color="#CBD5E1"/>
+                            </linearGradient>
+                            <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#0F172A"/>
+                                <stop offset="50%" stop-color="#1E1B4B"/>
+                                <stop offset="100%" stop-color="#311042"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Distant Ringed Planet (Saturn) -->
+                        <g transform="translate(76, 82) rotate(-18)">
+                            <circle cx="0" cy="0" r="26" fill="#FB7185" opacity="0.85"/>
+                            <ellipse cx="0" cy="2" rx="46" ry="10" fill="none" stroke="#FACC15" stroke-width="4" opacity="0.85"/>
+                        </g>
+
+                        <!-- Distant Crescent Moon -->
+                        <circle cx="368" cy="76" r="18" fill="#FACC15" opacity="0.85"/>
+                        <circle cx="376" cy="70" r="15" fill="#130C2E"/>
+
+                        <!-- Floating Cosmic Fish Treats -->
+                        <g class="svg-fish-float" transform="translate(344, 152)">
+                            <ellipse cx="0" cy="0" rx="16" ry="9" fill="#38BDF8"/>
+                            <polygon points="14,0 24,-8 24,8" fill="#FB7185"/>
+                            <circle cx="-7" cy="-2" r="2" fill="#0B0719"/>
+                        </g>
+                        <g class="svg-fish-float" transform="translate(66, 255) rotate(-25)">
+                            <ellipse cx="0" cy="0" rx="14" ry="8" fill="#FACC15"/>
+                            <polygon points="12,0 21,-7 21,7" fill="#38BDF8"/>
+                            <circle cx="-6" cy="-2" r="2" fill="#0B0719"/>
+                        </g>
+
+                        <!-- Main Zero-G Catstronaut Group -->
+                        <g class="svg-cat-float">
+                            <!-- Jetpack & Thruster Flames -->
+                            <rect x="156" y="218" width="128" height="84" rx="18" fill="#334155" stroke="#38BDF8" stroke-width="3"/>
+                            <g class="svg-thruster">
+                                <polygon points="174,302 192,358 210,302" fill="#FB7185"/>
+                                <polygon points="181,302 192,340 203,302" fill="#FACC15"/>
+                                <polygon points="230,302 248,358 266,302" fill="#FB7185"/>
+                                <polygon points="237,302 248,340 259,302" fill="#FACC15"/>
+                            </g>
+
+                            <!-- Space Suit Torso -->
+                            <rect x="168" y="215" width="104" height="92" rx="34" fill="url(#suitGrad)" stroke="#38BDF8" stroke-width="3"/>
+                            <!-- Chest Telemetry Module -->
+                            <rect x="195" y="238" width="50" height="32" rx="8" fill="#0B0719" stroke="#FB7185" stroke-width="2.5"/>
+                            <circle cx="208" cy="254" r="4" fill="#38BDF8"/>
+                            <circle cx="220" cy="254" r="4" fill="#FACC15"/>
+                            <circle cx="232" cy="254" r="4" fill="#FB7185"/>
+
+                            <!-- Floating Space Paws -->
+                            <ellipse cx="146" cy="244" rx="22" ry="15" transform="rotate(-28 146 244)" fill="url(#suitGrad)" stroke="#38BDF8" stroke-width="3"/>
+                            <ellipse cx="294" cy="236" rx="22" ry="15" transform="rotate(24 294 236)" fill="url(#suitGrad)" stroke="#38BDF8" stroke-width="3"/>
+
+                            <!-- Space Boots -->
+                            <rect x="174" y="295" width="32" height="30" rx="12" fill="#FB7185" stroke="#F8FAFC" stroke-width="2.5"/>
+                            <rect x="234" y="295" width="32" height="30" rx="12" fill="#FB7185" stroke="#F8FAFC" stroke-width="2.5"/>
+
+                            <!-- Cat Ears Inside Helmet -->
+                            <polygon points="164,118 156,74 196,102" fill="#F8FAFC" stroke="#FB7185" stroke-width="3"/>
+                            <polygon points="276,118 284,74 244,102" fill="#F8FAFC" stroke="#FB7185" stroke-width="3"/>
+
+                            <!-- Cat Head -->
+                            <circle cx="220" cy="152" r="64" fill="#F8FAFC"/>
+                            <!-- Cute Ginger/Coral Tabby Stripes -->
+                            <path d="M210 90 L220 106 L230 90" fill="none" stroke="#FB7185" stroke-width="5" stroke-linecap="round"/>
+
+                            <!-- Holographic Space Visor -->
+                            <rect x="170" y="124" width="100" height="46" rx="23" fill="url(#visorGrad)" stroke="#38BDF8" stroke-width="3.5"/>
+                            <!-- Glowing Star Eyes -->
+                            <circle cx="198" cy="147" r="8" fill="#38BDF8"/>
+                            <circle cx="195" cy="144" r="3" fill="#FFFFFF"/>
+                            <circle cx="242" cy="147" r="8" fill="#38BDF8"/>
+                            <circle cx="239" cy="144" r="3" fill="#FFFFFF"/>
+                            <!-- Visor Reflection Streak -->
+                            <path d="M184 132 Q212 128 248 133" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round"/>
+
+                            <!-- Cute Pink Nose & Whiskers -->
+                            <polygon points="215,175 225,175 220,181" fill="#FB7185"/>
+                            <path d="M211 185 Q216 190 220 184 Q224 190 229 185" fill="none" stroke="#0B0719" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="158" y1="174" x2="184" y2="178" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="256" y1="178" x2="282" y2="174" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <!-- Outer Glass Bubble Helmet -->
+                            <circle cx="220" cy="150" r="88" fill="url(#helmetGlow)" stroke="#38BDF8" stroke-width="4"/>
+                            <path d="M156 105 A 76 76 0 0 1 232 76" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HOLOGRAPHIC ORBITAL TICKER -->
+    <div class="orbital-ticker">
+        <div class="ticker-track">
+            <span>100% FAIR LAUNCH ON PUMP.FUN • ZERO TAX • LP INCINERATED IN SUN • NEXT STOP: ANDROMEDA 🐱🚀</span>
+            <span>✦</span>
+            <span>NO PRESALE • NO TEAM TOKENS • ZERO-GRAVITY DIAMOND PAWS ONLY 💎🐾</span>
+            <span>✦</span>
+            <span>100% FAIR LAUNCH ON PUMP.FUN • ZERO TAX • LP INCINERATED IN SUN • NEXT STOP: ANDROMEDA 🐱🚀</span>
+            <span>✦</span>
+            <span>NO PRESALE • NO TEAM TOKENS • ZERO-GRAVITY DIAMOND PAWS ONLY 💎🐾</span>
+            <span>✦</span>
+        </div>
+    </div>
+
+    <!-- 4. MISSION LORE (3-CARD COSMIC LOGBOOK) -->
+    <section id="lore" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">SHIP’S LOG // STARDATE 2026</span>
+                <h2 class="section-title">THE <span style="color: var(--coral-pink);">CATSTRONAUT</span> LOGBOOK</h2>
+            </div>
+
+            <div class="grid-3">
+                <article class="glass-card">
+                    <div class="lore-icon" style="background: rgba(56, 189, 248, 0.16); color: var(--cyan-glow);">
+                        🛸
+                    </div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.65rem;">
+                        01. The Bodega Hijacking
+                    </h3>
+                    <p style="color: var(--lavender-mist); font-size: 0.96rem;">
+                        Tired of watching Earth degens get rugged by fake cabal tokens, a stray bodega tabby sniffed Grade-A cosmic catnip and hotwired an experimental Solana starship straight off the launchpad.
+                    </p>
+                </article>
+
+                <article class="glass-card">
+                    <div class="lore-icon" style="background: rgba(251, 113, 133, 0.16); color: var(--coral-pink);">
+                        ☀️
+                    </div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.65rem;">
+                        02. LP Burned in the Sun
+                    </h3>
+                    <p style="color: var(--lavender-mist); font-size: 0.96rem;">
+                        To prove loyalty to the Space Cadet crew, $MEOWX launched 100% fairly on Pump.fun—with zero insider allocation and liquidity scheduled to be jettisoned straight into the Sun on Raydium.
+                    </p>
+                </article>
+
+                <article class="glass-card">
+                    <div class="lore-icon" style="background: rgba(250, 204, 21, 0.16); color: var(--stardust-gold);">
+                        🌌
+                    </div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.65rem;">
+                        03. Warp Speed to Andromeda
+                    </h3>
+                    <p style="color: var(--lavender-mist); font-size: 0.96rem;">
+                        In deep space, there is no gravity to pull the chart down. Every paper-handed jeet gets left floating in asteroid dust while diamond-pawed cadets ride hyperdrive candles past $100M MCAP.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TOKENOMICS & ORBITAL TRAJECTORY (BONDING CURVE) -->
+    <section id="tokenomics" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">TELEMETRY & SUPPLY</span>
+                <h2 class="section-title">ORBITAL <span style="color: var(--cyan-glow);">TOKENOMICS</span></h2>
+            </div>
+
+            <!-- Bonding Curve Orbital Altitude Tracker -->
+            <div class="trajectory-panel">
+                <div class="trajectory-top">
+                    <div>
+                        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--coral-pink); letter-spacing: 0.08em;">
+                            PUMP.FUN ESCAPE VELOCITY TRACKER
+                        </span>
+                        <h3 style="font-family: var(--font-display); font-size: 1.45rem; margin-top: 0.3rem;">
+                            Raydium Orbit Graduation ($69,000 Market Cap)
+                        </h3>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-family: var(--font-display); font-size: 2.35rem; font-weight: 900; color: var(--stardust-gold); line-height: 1;">
+                            78.4%
+                        </div>
+                        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan-glow);">
+                            KING OF THE HILL UNLOCKED 👑
+                        </span>
+                    </div>
+                </div>
+
+                <div class="altitude-track">
+                    <div class="altitude-fill">
+                        <span class="rocket-marker">🚀</span>
+                    </div>
+                </div>
+
+                <div class="altitude-milestones">
+                    <span>LAUNCHPAD ($0)</span>
+                    <span style="color: var(--stardust-gold);">👑 KING OF THE HILL ($30K)</span>
+                    <span style="color: var(--cyan-glow);">🪐 RAYDIUM + LP BURN ($69K)</span>
+                </div>
+            </div>
+
+            <!-- 4 Glassmorphic Metric Cards -->
+            <div class="grid-4">
+                <div class="glass-card metric-card">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">TOTAL SUPPLY</div>
+                    <div class="metric-value" style="color: var(--cyan-glow);">1,000,000,000</div>
+                    <div style="font-size: 0.88rem; color: var(--lavender-mist);">1 Billion $MEOWX</div>
+                </div>
+
+                <div class="glass-card metric-card">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">BUY / SELL TAX</div>
+                    <div class="metric-value" style="color: var(--coral-pink);">0% / 0%</div>
+                    <div style="font-size: 0.88rem; color: var(--lavender-mist);">Zero Friction Hyperdrive</div>
+                </div>
+
+                <div class="glass-card metric-card">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">CONTRACT SECURITY</div>
+                    <div class="metric-value" style="color: var(--stardust-gold);">REVOKED</div>
+                    <div style="font-size: 0.88rem; color: var(--lavender-mist);">Mint & Freeze Disabled</div>
+                </div>
+
+                <div class="glass-card metric-card">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">DISTRIBUTION</div>
+                    <div class="metric-value" style="color: var(--text-pure);">100% FAIR</div>
+                    <div style="font-size: 0.88rem; color: var(--lavender-mist);">No Presale • No Team Bag</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BOARDING PASS (4-STEP HOW TO BUY) -->
+    <section id="boarding" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">CREW MANIFEST</span>
+                <h2 class="section-title">4-STEP <span style="color: var(--stardust-gold);">BOARDING PASS</span></h2>
+            </div>
+
+            <div class="grid-4">
+                <div class="glass-card">
+                    <span class="pass-step">STEP 01</span>
+                    <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.55rem;">
+                        Equip Phantom Wallet
+                    </h3>
+                    <p style="font-size: 0.92rem; color: var(--lavender-mist);">
+                        Download the <strong>Phantom</strong> or <strong>Solflare</strong> browser extension or mobile app to create your Solana space-suit wallet.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <span class="pass-step" style="background: var(--coral-pink);">STEP 02</span>
+                    <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.55rem;">
+                        Fuel Up with $SOL
+                    </h3>
+                    <p style="font-size: 0.92rem; color: var(--lavender-mist);">
+                        Buy <strong>Solana ($SOL)</strong> on any major exchange and beam it directly into your Phantom wallet address.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <span class="pass-step" style="background: var(--stardust-gold);">STEP 03</span>
+                    <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.55rem;">
+                        Swap on Pump.fun
+                    </h3>
+                    <p style="font-size: 0.92rem; color: var(--lavender-mist);">
+                        Click <strong>APE ON PUMP.FUN</strong>, connect your wallet, paste the official $MEOWX CA, and swap $SOL for $MEOWX.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <span class="pass-step" style="background: #A855F7; color: var(--text-pure);">STEP 04</span>
+                    <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.55rem;">
+                        Diamond-Paw to Mars
+                    </h3>
+                    <p style="font-size: 0.92rem; color: var(--lavender-mist);">
+                        Strap into the Telegram Command Center, raid X timelines, and hold tight as $MEOWX blasts past Raydium!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FLIGHT PLAN (4-PHASE SPACE ROADMAP) -->
+    <section id="flight-plan" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">INTERSTELLAR TRAJECTORY</span>
+                <h2 class="section-title">COSMIC <span style="color: var(--coral-pink);">FLIGHT PLAN</span></h2>
+            </div>
+
+            <div class="grid-4">
+                <div class="glass-card" style="border-color: var(--cyan-glow);">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan-glow); margin-bottom: 0.5rem;">
+                        PHASE 01 • IGNITION
+                    </div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.18rem; margin-bottom: 0.85rem;">
+                        Liftoff on Pump.fun
+                    </h3>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.9rem; color: var(--lavender-mist);">
+                        <li>✅ 100% Fair Launch Deployment</li>
+                        <li>✅ Space Portal & Arcade Live</li>
+                        <li>✅ First 1,500 Space Cadets</li>
+                        <li>⚡ Viral X & Telegram Raids</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--coral-pink); margin-bottom: 0.5rem;">
+                        PHASE 02 • ORBITAL INSERTION
+                    </div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.18rem; margin-bottom: 0.85rem;">
+                        Low Earth Orbit
+                    </h3>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.9rem; color: var(--lavender-mist);">
+                        <li>🚀 Complete $69K Bonding Curve</li>
+                        <li>🚀 Raydium Migration + LP Burn</li>
+                        <li>🚀 Dexscreener & Dextools Boost</li>
+                        <li>🚀 King of the Hill Domination</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--stardust-gold); margin-bottom: 0.5rem;">
+                        PHASE 03 • DEEP SPACE
+                    </div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.18rem; margin-bottom: 0.85rem;">
+                        Lunar Litterbox
+                    </h3>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.9rem; color: var(--lavender-mist);">
+                        <li>🌕 CoinGecko & CMC Fast-Track</li>
+                        <li>🌕 Tier-2 & Tier-1 CEX Listings</li>
+                        <li>🌕 10,000+ Space Cadet Holders</li>
+                        <li>🌕 Cosmic Catnip NFT Drop</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card" style="border-color: var(--stardust-gold);">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--stardust-gold); margin-bottom: 0.5rem;">
+                        PHASE 04 • SUPERNOVA
+                    </div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.18rem; margin-bottom: 0.85rem;">
+                        Intergalactic Domination
+                    </h3>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.9rem; color: var(--lavender-mist);">
+                        <li>🌌 $1B+ Market Cap Supercycle</li>
+                        <li>🌌 Flipping Legacy Earth Cat Coins</li>
+                        <li>🌌 Global Space Billboards</li>
+                        <li>🌌 Eternal Solana Orbit Royalty</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. INTERACTIVE MINI-GAME — "ASTEROID DODGE & CATNIP CATCH" -->
+    <section id="arcade" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">🕹️ RETRO SPACE ARCADE</span>
+                <h2 class="section-title">ASTEROID DODGE & <span style="color: var(--cyan-glow);">CATNIP CATCH</span></h2>
+                <p style="color: var(--lavender-mist); margin-top: 0.65rem;">
+                    Pilot $MEOWX’s starfighter to catch <strong style="color: var(--stardust-gold);">Golden Fish & Catnip (+$5,000 MCAP)</strong> while dodging <strong style="color: var(--coral-pink);">RUG & JEET Asteroids</strong>!
+                </p>
+            </div>
+
+            <div class="arcade-shell">
+                <!-- Live Arcade Telemetry HUD -->
+                <div class="arcade-hud">
+                    <div class="hud-box">
+                        <div class="hud-title">Simulated MCAP</div>
+                        <div id="arcade-score" class="hud-number" style="color: var(--cyan-glow);">$0</div>
+                    </div>
+                    <div class="hud-box">
+                        <div class="hud-title">Catnip Combo</div>
+                        <div id="arcade-combo" class="hud-number" style="color: var(--stardust-gold);">1x</div>
+                    </div>
+                    <div class="hud-box">
+                        <div class="hud-title">Best MCAP</div>
+                        <div id="arcade-best" class="hud-number" style="color: var(--coral-pink);">$0</div>
+                    </div>
+                    <div class="hud-box">
+                        <div class="hud-title">Cadet Rank</div>
+                        <div id="arcade-rank" class="hud-number" style="font-size: 0.92rem; padding-top: 0.15rem;">🐱 Space Kitten</div>
+                    </div>
+                </div>
+
+                <!-- Interactive HTML5 Canvas -->
+                <div class="canvas-viewport" id="game-viewport">
+                    <canvas id="space-game-canvas"></canvas>
+
+                    <div id="arcade-overlay" class="arcade-overlay">
+                        <div style="font-size: 3.2rem; margin-bottom: 0.5rem;">🐱🛸</div>
+                        <h3 id="overlay-heading" style="font-family: var(--font-display); font-size: 1.55rem; margin-bottom: 0.45rem;">
+                            READY FOR ZERO-G FLIGHT?
+                        </h3>
+                        <p id="overlay-subtext" style="color: var(--lavender-mist); max-width: 420px; font-size: 0.92rem; margin-bottom: 1.35rem;">
+                            Move with <strong>Mouse / Touch Drag</strong> or <strong>Left & Right Arrow Keys</strong>. Catch golden fish & cosmic catnip to boost Market Cap!
+                        </p>
+                        <button id="start-game-btn" class="astro-btn btn-cosmic-primary">
+                            <span>🚀</span> LAUNCH STARFIGHTER
+                        </button>
+                    </div>
+                </div>
+
+                <div class="arcade-controls-hint">
+                    <span>🎮 CONTROLS: MOUSE / TOUCH DRAG OR ◀ ▶ ARROWS</span>
+                    <span>🐟 FISH = +$5K • 🌿 CATNIP = +$10K • ☄️ RUG ASTEROID = GAME OVER</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-row">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span style="font-size: 2rem;">🐱🚀</span>
+                    <div>
+                        <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;" class="brand-gradient-text">
+                            $CATSTRONAUT ($MEOWX)
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">
+                            First Feline in Deep Solana Orbit • Fair Launched on Pump.fun
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                    <button onclick="copyMeowxCA()" class="astro-btn btn-cosmic-glass" style="padding: 0.6rem 1.1rem; font-size: 0.78rem;">
+                        COPY CA
+                    </button>
+                    <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="astro-btn btn-cosmic-primary" style="padding: 0.6rem 1.1rem; font-size: 0.78rem;">
+                        PUMP.FUN
+                    </a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="astro-btn btn-cosmic-cyan" style="padding: 0.6rem 1.1rem; font-size: 0.78rem;">
+                        𝕏 TWITTER
+                    </a>
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="astro-btn btn-cosmic-glass" style="padding: 0.6rem 1.1rem; font-size: 0.78rem;">
+                        TELEGRAM
+                    </a>
+                </div>
+            </div>
+
+            <div class="disclaimer-text">
+                <p style="margin-bottom: 0.6rem;">
+                    <strong>SPACE FLIGHT DISCLAIMER (NFA / DYOR):</strong> $CATSTRONAUT ($MEOWX) is a community meme coin created purely for entertainment and internet culture with zero intrinsic value and no promise of financial return. Trading meme coins on Pump.fun and Solana involves extreme volatility. Never risk funds you cannot afford to lose, and always Do Your Own Research (DYOR).
+                </p>
+                <p>© 2026 $CATSTRONAUT ($MEOWX) Space Cadet Community. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SELF-CONTAINED VANILLA JAVASCRIPT -->
+    <script>
+        // 1. Mobile Navigation Drawer
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        mobileToggle.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('open');
+        });
+        mobileDrawer.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+        });
+
+        // 2. Ambient Starfield Background Canvas
+        const cosmosCanvas = document.getElementById('cosmos-canvas');
+        const cosmosCtx = cosmosCanvas.getContext('2d');
+        let bgStars = [];
+
+        function initStarfield() {
+            cosmosCanvas.width = window.innerWidth;
+            cosmosCanvas.height = window.innerHeight;
+            bgStars = [];
+            const starCount = Math.min(140, Math.floor((cosmosCanvas.width * cosmosCanvas.height) / 11000));
+            const starColors = ['#F8FAFC', '#38BDF8', '#FB7185', '#FACC15', '#C4B5FD'];
+            for (let i = 0; i < starCount; i++) {
+                bgStars.push({
+                    x: Math.random() * cosmosCanvas.width,
+                    y: Math.random() * cosmosCanvas.height,
+                    radius: Math.random() * 1.8 + 0.4,
+                    speed: Math.random() * 0.28 + 0.06,
+                    alpha: Math.random() * 0.7 + 0.25,
+                    color: starColors[Math.floor(Math.random() * starColors.length)]
+                });
+            }
+        }
+
+        function animateStarfield() {
+            cosmosCtx.clearRect(0, 0, cosmosCanvas.width, cosmosCanvas.height);
+            for (const s of bgStars) {
+                s.y += s.speed;
+                if (s.y > cosmosCanvas.height) {
+                    s.y = 0;
+                    s.x = Math.random() * cosmosCanvas.width;
+                }
+                cosmosCtx.beginPath();
+                cosmosCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                cosmosCtx.fillStyle = s.color;
+                cosmosCtx.globalAlpha = s.alpha;
+                cosmosCtx.fill();
+            }
+            cosmosCtx.globalAlpha = 1;
+            requestAnimationFrame(animateStarfield);
+        }
+
+        window.addEventListener('resize', initStarfield);
+        initStarfield();
+        animateStarfield();
+
+        // 3. Star-Shaped Particle Burst Engine
+        const burstCanvas = document.getElementById('starburst-canvas');
+        const burstCtx = burstCanvas.getContext('2d');
+        let starParticles = [];
+        let burstLoopId = null;
+
+        function resizeBurstCanvas() {
+            burstCanvas.width = window.innerWidth;
+            burstCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBurstCanvas);
+        resizeBurstCanvas();
+
+        function drawStarShape(ctx, cx, cy, spikes, outerR, innerR, color, rotation) {
+            let rot = (Math.PI / 2) * 3 + rotation;
+            const step = Math.PI / spikes;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - outerR);
+            for (let i = 0; i < spikes; i++) {
+                ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+                rot += step;
+                ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+                rot += step;
+            }
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+        }
+
+        function triggerStarBurst() {
+            const colors = ['#38BDF8', '#FB7185', '#FACC15', '#C4B5FD', '#FFFFFF'];
+            for (let i = 0; i < 65; i++) {
+                starParticles.push({
+                    x: window.innerWidth * (0.3 + Math.random() * 0.4),
+                    y: window.innerHeight * 0.48,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: -(Math.random() * 12 + 5),
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.25,
+                    gravity: 0.36
+                });
+            }
+            if (!burstLoopId) animateStarBurst();
+        }
+
+        function animateStarBurst() {
+            burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+            for (let i = starParticles.length - 1; i >= 0; i--) {
+                const p = starParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rot += p.vRot;
+
+                drawStarShape(burstCtx, p.x, p.y, 5, p.size, p.size * 0.45, p.color, p.rot);
+
+                if (p.y > burstCanvas.height + 40) {
+                    starParticles.splice(i, 1);
+                }
+            }
+            if (starParticles.length > 0) {
+                burstLoopId = requestAnimationFrame(animateStarBurst);
+            } else {
+                burstLoopId = null;
+            }
+        }
+
+        // 4. Copy Contract Address Function
+        function copyMeowxCA() {
+            const caText = document.getElementById('meowx-ca').innerText.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = caText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.add('show');
+            triggerStarBurst();
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        document.getElementById('catstronaut-card').addEventListener('click', triggerStarBurst);
+
+        // 5. Interactive Mini-Game: "ASTEROID DODGE & CATNIP CATCH"
+        const viewport = document.getElementById('game-viewport');
+        const gameCanvas = document.getElementById('space-game-canvas');
+        const gCtx = gameCanvas.getContext('2d');
+
+        const scoreEl = document.getElementById('arcade-score');
+        const comboEl = document.getElementById('arcade-combo');
+        const bestEl = document.getElementById('arcade-best');
+        const rankEl = document.getElementById('arcade-rank');
+        const overlayEl = document.getElementById('arcade-overlay');
+        const overlayHeading = document.getElementById('overlay-heading');
+        const overlaySubtext = document.getElementById('overlay-subtext');
+        const startGameBtn = document.getElementById('start-game-btn');
+
+        let gameRunning = false;
+        let gameAnimId = null;
+        let mcapScore = 0;
+        let bestMcap = 0;
+        let combo = 1;
+        let spawnTimer = 0;
+        let items = [];
+        let floatingTexts = [];
+
+        const player = {
+            x: 200,
+            y: 315,
+            radius: 24,
+            speed: 7
+        };
+
+        const keys = { ArrowLeft: false, ArrowRight: false };
+
+        function resizeGameCanvas() {
+            const rect = viewport.getBoundingClientRect();
+            gameCanvas.width = rect.width;
+            gameCanvas.height = rect.height;
+            player.y = gameCanvas.height - 48;
+            if (!gameRunning) {
+                player.x = gameCanvas.width / 2;
+            }
+        }
+        window.addEventListener('resize', resizeGameCanvas);
+        resizeGameCanvas();
+
+        function updateCadetRank(score) {
+            if (score >= 150000) return '👑 Galactic Meowmander';
+            if (score >= 75000) return '🚀 Orbit Captain';
+            if (score >= 25000) return '🛸 Lunar Pilot';
+            return '🐱 Space Kitten';
+        }
+
+        function startSpaceGame() {
+            resizeGameCanvas();
+            mcapScore = 0;
+            combo = 1;
+            items = [];
+            floatingTexts = [];
+            spawnTimer = 0;
+            player.x = gameCanvas.width / 2;
+
+            scoreEl.innerText = '$0';
+            comboEl.innerText = '1x';
+            rankEl.innerText = '🐱 Space Kitten';
+            overlayEl.style.display = 'none';
+            gameRunning = true;
+
+            if (gameAnimId) cancelAnimationFrame(gameAnimId);
+            gameLoop();
+        }
+
+        function endSpaceGame() {
+            gameRunning = false;
+            if (mcapScore > bestMcap) {
+                bestMcap = mcapScore;
+                bestEl.innerText = '$' + bestMcap.toLocaleString('en-US');
+            }
+            overlayHeading.innerText = 'HIT BY A RUG ASTEROID! 💥';
+            overlaySubtext.innerHTML = `Final Orbit MCAP: <strong style="color: var(--cyan-glow);">$${mcapScore.toLocaleString('en-US')}</strong> • Rank: <strong style="color: var(--stardust-gold);">${updateCadetRank(mcapScore)}</strong>`;
+            startGameBtn.innerHTML = '<span>🔄</span> RELAUNCH STARFIGHTER';
+            overlayEl.style.display = 'flex';
+        }
+
+        function spawnEntity() {
+            const roll = Math.random();
+            let type = 'fish'; // +$5,000
+            if (roll < 0.42) {
+                type = 'asteroid'; // RUG / JEET hazard
+            } else if (roll < 0.62) {
+                type = 'catnip'; // +$10,000 bonus
+            }
+
+            const speedBoost = Math.min(4.5, mcapScore / 35000);
+            items.push({
+                type,
+                x: Math.random() * (gameCanvas.width - 56) + 28,
+                y: -30,
+                radius: type === 'asteroid' ? 23 : 19,
+                vy: (Math.random() * 2.2 + 2.8) + speedBoost,
+                label: type === 'asteroid' ? (Math.random() > 0.5 ? 'RUG' : 'JEET') : ''
+            });
+        }
+
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            gCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+
+            // Subtle Grid Lines Inside Arcade Canvas
+            gCtx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+            gCtx.lineWidth = 1;
+            for (let gx = 0; gx < gameCanvas.width; gx += 45) {
+                gCtx.beginPath();
+                gCtx.moveTo(gx, 0);
+                gCtx.lineTo(gx, gameCanvas.height);
+                gCtx.stroke();
+            }
+
+            // Keyboard Movement
+            if (keys.ArrowLeft) player.x -= player.speed;
+            if (keys.ArrowRight) player.x += player.speed;
+            player.x = Math.max(player.radius + 8, Math.min(gameCanvas.width - player.radius - 8, player.x));
+
+            // Draw Player UFO + Catstronaut
+            gCtx.save();
+            gCtx.translate(player.x, player.y);
+            // Thruster Glow
+            gCtx.beginPath();
+            gCtx.arc(0, 12, 16, 0, Math.PI * 2);
+            gCtx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+            gCtx.fill();
+            // UFO Saucer Rim
+            gCtx.beginPath();
+            gCtx.ellipse(0, 6, 28, 10, 0, 0, Math.PI * 2);
+            gCtx.fillStyle = '#38BDF8';
+            gCtx.fill();
+            gCtx.strokeStyle = '#F8FAFC';
+            gCtx.lineWidth = 2;
+            gCtx.stroke();
+            // Glass Dome & Cat Emoji
+            gCtx.font = '26px sans-serif';
+            gCtx.textAlign = 'center';
+            gCtx.textBaseline = 'middle';
+            gCtx.fillText('🐱', 0, -6);
+            gCtx.restore();
+
+            // Spawn Items
+            spawnTimer++;
+            const spawnInterval = Math.max(24, 48 - Math.floor(mcapScore / 15000));
+            if (spawnTimer >= spawnInterval) {
+                spawnEntity();
+                spawnTimer = 0;
+            }
+
+            // Update & Render Items
+            for (let i = items.length - 1; i >= 0; i--) {
+                const it = items[i];
+                it.y += it.vy;
+
+                gCtx.save();
+                gCtx.translate(it.x, it.y);
+                gCtx.textAlign = 'center';
+                gCtx.textBaseline = 'middle';
+
+                if (it.type === 'asteroid') {
+                    gCtx.beginPath();
+                    gCtx.arc(0, 0, it.radius, 0, Math.PI * 2);
+                    gCtx.fillStyle = 'rgba(251, 113, 133, 0.25)';
+                    gCtx.fill();
+                    gCtx.strokeStyle = '#FB7185';
+                    gCtx.lineWidth = 2;
+                    gCtx.stroke();
+
+                    gCtx.font = '22px sans-serif';
+                    gCtx.fillText('☄️', 0, -3);
+                    gCtx.font = 'bold 9px JetBrains Mono, monospace';
+                    gCtx.fillStyle = '#FB7185';
+                    gCtx.fillText(it.label, 0, 13);
+                } else if (it.type === 'catnip') {
+                    gCtx.font = '26px sans-serif';
+                    gCtx.fillText('🌿', 0, 0);
+                } else {
+                    gCtx.font = '26px sans-serif';
+                    gCtx.fillText('🐟', 0, 0);
+                }
+                gCtx.restore();
+
+                // Collision Check
+                const dx = player.x - it.x;
+                const dy = player.y - it.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < player.radius + it.radius - 4) {
+                    if (it.type === 'asteroid') {
+                        endSpaceGame();
+                        return;
+                    } else {
+                        const baseVal = it.type === 'catnip' ? 10000 : 5000;
+                        const gained = baseVal * combo;
+                        mcapScore += gained;
+                        combo = Math.min(5, combo + 1);
+
+                        scoreEl.innerText = '$' + mcapScore.toLocaleString('en-US');
+                        comboEl.innerText = combo + 'x';
+                        rankEl.innerText = updateCadetRank(mcapScore);
+
+                        floatingTexts.push({
+                            x: it.x,
+                            y: it.y,
+                            text: `+$${(gained / 1000).toFixed(0)}K!`,
+                            color: it.type === 'catnip' ? '#FACC15' : '#38BDF8',
+                            life: 36
+                        });
+
+                        items.splice(i, 1);
+                        continue;
+                    }
+                }
+
+                // Missed Treat Resets Combo
+                if (it.y > gameCanvas.height + 30) {
+                    if (it.type !== 'asteroid') {
+                        combo = 1;
+                        comboEl.innerText = '1x';
+                    }
+                    items.splice(i, 1);
+                }
+            }
+
+            // Floating Score Popups
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ft.y -= 1.4;
+                ft.life--;
+                gCtx.font = 'bold 14px Orbitron, sans-serif';
+                gCtx.fillStyle = ft.color;
+                gCtx.globalAlpha = Math.max(0, ft.life / 36);
+                gCtx.textAlign = 'center';
+                gCtx.fillText(ft.text, ft.x, ft.y);
+                gCtx.globalAlpha = 1;
+                if (ft.life <= 0) floatingTexts.splice(i, 1);
+            }
+
+            gameAnimId = requestAnimationFrame(gameLoop);
+        }
+
+        // Pointer / Touch Controls for Arcade Canvas
+        function movePlayerToClientX(clientX) {
+            if (!gameRunning) return;
+            const rect = gameCanvas.getBoundingClientRect();
+            player.x = clientX - rect.left;
+        }
+
+        gameCanvas.addEventListener('mousemove', (e) => movePlayerToClientX(e.clientX));
+        gameCanvas.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                movePlayerToClientX(e.touches[0].clientX);
+            }
+        }, { passive: true });
+        gameCanvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                movePlayerToClientX(e.touches[0].clientX);
+            }
+        }, { passive: true });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+                keys[e.code] = true;
+                if (gameRunning) e.preventDefault();
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+                keys[e.code] = false;
+            }
+        });
+
+        startGameBtn.addEventListener('click', startSpaceGame);
+    </script>
+</body>
+</html>
